@@ -1,0 +1,157 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Engram",
+  "projectDescription": "Persistent memory system for AI coding agents with SQLite + FTS5, MCP server, HTTP API, CLI, and TUI.",
+  "theme": "aspen",
+  "primaryColor": "#8B5CF6",
+  "lightColor": "#A78BFA",
+  "darkColor": "#6D28D9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/how-it-works",
+              "concepts/architecture",
+              "concepts/memory-protocol"
+            ]
+          },
+          {
+            "group": "Agent Setup",
+            "pages": [
+              "agents/overview",
+              "agents/opencode",
+              "agents/claude-code",
+              "agents/gemini-cli",
+              "agents/codex",
+              "agents/vscode",
+              "agents/antigravity",
+              "agents/cursor",
+              "agents/windsurf"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/mcp-tools",
+              "features/terminal-ui",
+              "features/git-sync",
+              "features/privacy"
+            ]
+          },
+          {
+            "group": "CLI Reference",
+            "pages": [
+              "cli/commands",
+              "cli/configuration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "HTTP API",
+            "pages": [
+              "api/overview",
+              "api/sessions",
+              "api/observations",
+              "api/search",
+              "api/prompts"
+            ]
+          },
+          {
+            "group": "MCP Tools",
+            "pages": [
+              "mcp/mem-save",
+              "mcp/mem-search",
+              "mcp/mem-context",
+              "mcp/mem-session-summary",
+              "mcp/mem-update",
+              "mcp/mem-delete",
+              "mcp/mem-timeline",
+              "mcp/mem-get-observation",
+              "mcp/mem-suggest-topic-key",
+              "mcp/mem-save-prompt",
+              "mcp/mem-stats",
+              "mcp/mem-session-start",
+              "mcp/mem-session-end"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "13 MCP tools for persistent memory (mem_save, mem_search, mem_context, etc.)",
+    "SQLite + FTS5 full-text search engine",
+    "HTTP REST API on port 7437",
+    "Interactive terminal UI (TUI) with Bubbletea",
+    "Git sync with compressed chunks",
+    "Multi-agent support (OpenCode, Claude Code, Gemini CLI, Codex, VS Code, Cursor, Windsurf, Antigravity)",
+    "Single Go binary with zero runtime dependencies",
+    "Privacy tags for sensitive content redaction",
+    "Session tracking and summarization",
+    "CLI commands for search, save, timeline, context, stats",
+    "Memory Protocol for agent behavior guidance",
+    "Topic-based memory upserts with revision tracking",
+    "Cross-platform support (macOS, Linux, Windows)"
+  ],
+  "publicApiSurface": [
+    "engram serve",
+    "engram mcp",
+    "engram tui",
+    "engram search",
+    "engram save",
+    "engram timeline",
+    "engram context",
+    "engram stats",
+    "engram export",
+    "engram import",
+    "engram sync",
+    "engram setup",
+    "engram version",
+    "mem_save",
+    "mem_search",
+    "mem_context",
+    "mem_session_summary",
+    "mem_update",
+    "mem_delete",
+    "mem_timeline",
+    "mem_get_observation",
+    "mem_suggest_topic_key",
+    "mem_save_prompt",
+    "mem_stats",
+    "mem_session_start",
+    "mem_session_end",
+    "POST /sessions",
+    "POST /sessions/{id}/end",
+    "GET /sessions/recent",
+    "POST /observations",
+    "GET /observations/recent",
+    "GET /observations/{id}",
+    "PATCH /observations/{id}",
+    "DELETE /observations/{id}",
+    "GET /search",
+    "GET /timeline",
+    "POST /prompts",
+    "GET /prompts/recent",
+    "GET /prompts/search",
+    "GET /context",
+    "GET /export",
+    "POST /import",
+    "GET /stats"
+  ]
+}
