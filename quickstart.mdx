@@ -1,80 +1,301 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get Engram running in 5 minutes
 ---
 
-## Get started in three steps
+Get Engram up and running with your AI coding agent in 5 minutes.
 
-Get your documentation site running locally and make your first customization.
+## Prerequisites
 
-### Step 1: Set up your local environment
+- **macOS, Linux, or Windows** (x86_64 or ARM64)
+- **An AI coding agent** that supports MCP (OpenCode, Claude Code, Gemini CLI, Codex, VS Code, etc.)
+- **Go 1.25+** (only if building from source)
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+## Installation
+
+<Tabs>
+  <Tab title="Homebrew (macOS/Linux)">
+    ```bash
+    brew install gentleman-programming/tap/engram
+    ```
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    Verify installation:
+    ```bash
+    engram version
+    ```
+  </Tab>
+  
+  <Tab title="Binary Download">
+    1. Download the latest release for your platform from [GitHub Releases](https://github.com/Gentleman-Programming/engram/releases)
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    2. Extract the binary:
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    <CodeGroup>
+    ```bash macOS/Linux
+    tar -xzf engram_*_darwin_arm64.tar.gz
+    chmod +x engram
+    mv engram /usr/local/bin/
+    ```
+    
+    ```powershell Windows
+    Expand-Archive engram_*_windows_amd64.zip -DestinationPath "$env:USERPROFILE\bin"
+    [Environment]::SetEnvironmentVariable("Path", "$env:USERPROFILE\bin;" + [Environment]::GetEnvironmentVariable("Path", "User"), "User")
+    ```
+    </CodeGroup>
+    
+    3. Verify installation:
+    ```bash
+    engram version
+    ```
+  </Tab>
+  
+  <Tab title="From Source">
+    ```bash
+    git clone https://github.com/Gentleman-Programming/engram.git
+    cd engram
+    go install ./cmd/engram
+    ```
+    
+    The binary is installed to `$GOPATH/bin/engram` (typically `~/go/bin/engram`).
+    
+    Optional: Build with version stamp:
+    ```bash
+    go build -ldflags="-X main.version=local-$(git describe --tags --always)" -o engram ./cmd/engram
+    ```
+  </Tab>
+</Tabs>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## Agent Setup
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+Connect Engram to your AI coding agent using the one-command setup:
 
-### Step 3: Go live
+<CodeGroup>
+```bash OpenCode
+engram setup opencode
+```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+```bash Claude Code
+claude plugin marketplace add Gentleman-Programming/engram
+claude plugin install engram
+```
 
-## Next steps
+```bash Gemini CLI
+engram setup gemini-cli
+```
 
-Now that you have your docs running, explore these key features:
+```bash Codex
+engram setup codex
+```
 
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+```bash VS Code
+code --add-mcp "{\"name\":\"engram\",\"command\":\"engram\",\"args\":[\"mcp\"]}"
+```
+</CodeGroup>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  For other agents (Antigravity, Cursor, Windsurf) or manual configuration, see [Agent Setup](/agents/overview).
 </Note>
+
+## First Memory
+
+Let's verify everything works by saving your first memory using the CLI:
+
+<Steps>
+  <Step title="Save a memory">
+    ```bash
+    engram save "First memory" "Testing Engram memory system. This is my first saved observation."
+    ```
+    
+    You should see:
+    ```
+    Saved observation (ID: 1)
+    ```
+  </Step>
+  
+  <Step title="Search for it">
+    ```bash
+    engram search "first memory"
+    ```
+    
+    You should see your observation in the results with FTS5 ranking.
+  </Step>
+  
+  <Step title="View statistics">
+    ```bash
+    engram stats
+    ```
+    
+    You should see:
+    ```json
+    {
+      "total_sessions": 1,
+      "total_observations": 1,
+      "total_prompts": 0,
+      "projects": ["default"]
+    }
+    ```
+  </Step>
+</Steps>
+
+## Using with Your Agent
+
+Now that Engram is set up, your agent can use memory tools automatically.
+
+### Example: Saving a Memory
+
+When you complete significant work in your coding session, the agent will call `mem_save`:
+
+```typescript
+{
+  "title": "Fixed N+1 query in UserList component",
+  "type": "bugfix",
+  "content": `
+**What**: Added eager loading for user relationships in UserList query
+
+**Why**: List page was making N+1 queries (1 for users + N for each user's profile). Caused 500ms+ page loads with 50+ users.
+
+**Where**: 
+- src/components/UserList.tsx (line 45)
+- src/api/users.ts (added include: ['profile', 'settings'])
+
+**Learned**: Next.js data fetching doesn't auto-optimize joins. Always check Network tab for N+1 patterns.
+  `
+}
+```
+
+### Example: Searching Memory
+
+When you ask "How did we fix the N+1 query?", the agent will:
+
+<Steps>
+  <Step title="Call mem_search">
+    ```json
+    {
+      "query": "N+1 query fix",
+      "limit": 5
+    }
+    ```
+  </Step>
+  
+  <Step title="Get compact results">
+    Results include title, type, project, and a content preview with observation IDs.
+  </Step>
+  
+  <Step title="Call mem_get_observation (if needed)">
+    ```json
+    {
+      "id": 42
+    }
+    ```
+    
+    Gets the full untruncated content.
+  </Step>
+</Steps>
+
+## Explore the TUI
+
+Launch the interactive terminal UI to browse your memories:
+
+```bash
+engram tui
+```
+
+<Info>
+  Navigate with `j/k` (vim keys), `Enter` to drill in, `t` for timeline, `/` to search, `Esc` to go back.
+  
+  See [Terminal UI](/features/terminal-ui) for full navigation reference.
+</Info>
+
+## What's in Your Database?
+
+Engram stores all data in a single SQLite database:
+
+```bash
+~/.engram/engram.db
+```
+
+On Windows:
+```powershell
+%USERPROFILE%\.engram\engram.db
+```
+
+You can inspect it with any SQLite browser or the TUI.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="How It Works" icon="gears" href="/concepts/how-it-works">
+    Understand the memory system and session lifecycle
+  </Card>
+  <Card title="Memory Protocol" icon="book-open" href="/concepts/memory-protocol">
+    Learn when agents should save and search memories
+  </Card>
+  <Card title="MCP Tools" icon="tools" href="/features/mcp-tools">
+    Explore all 13 memory tools
+  </Card>
+  <Card title="Git Sync" icon="code-branch" href="/features/git-sync">
+    Share memories across machines and teams
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Command not found: engram">
+    Ensure the binary is in your `PATH`.
+    
+    **macOS/Linux:**
+    ```bash
+    echo $PATH
+    which engram
+    ```
+    
+    If installed via Homebrew, it should be in `/opt/homebrew/bin/engram` (Apple Silicon) or `/usr/local/bin/engram` (Intel).
+    
+    **Windows:**
+    ```powershell
+    $env:PATH
+    where.exe engram
+    ```
+  </Accordion>
+  
+  <Accordion title="Agent doesn't see MCP tools">
+    Verify the MCP server is configured:
+    
+    **OpenCode:**
+    ```bash
+    cat ~/.config/opencode/opencode.json
+    ```
+    
+    Should contain:
+    ```json
+    {
+      "mcp": {
+        "engram": {
+          "type": "local",
+          "command": ["engram", "mcp"],
+          "enabled": true
+        }
+      }
+    }
+    ```
+    
+    Restart your agent after configuration changes.
+  </Accordion>
+  
+  <Accordion title="Database locked errors">
+    Another Engram process may be running.
+    
+    **macOS/Linux:**
+    ```bash
+    ps aux | grep engram
+    ```
+    
+    **Windows:**
+    ```powershell
+    Get-Process | Where-Object {$_.ProcessName -like "*engram*"}
+    ```
+    
+    Kill the process and try again.
+  </Accordion>
+</AccordionGroup>
