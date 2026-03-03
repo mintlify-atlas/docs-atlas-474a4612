@@ -10,10 +10,12 @@ Engram provides a simple JSON REST API for storing and retrieving observations f
 The API runs locally on your machine:
 
 ```
-http://127.0.0.1:8675
+http://127.0.0.1:7437
 ```
 
-The default port is `8675`. You can configure this via the `--port` flag.
+The default port is `7437`. You can configure this via:
+- `ENGRAM_PORT` environment variable
+- Command line argument: `engram serve 8080`
 
 ## Authentication
 
@@ -24,7 +26,7 @@ Engram runs locally and does not require authentication. All API endpoints are a
 All POST/PATCH requests expect JSON bodies with `Content-Type: application/json`.
 
 ```bash
-curl -X POST http://127.0.0.1:8675/sessions \
+curl -X POST http://127.0.0.1:7437/sessions \
   -H "Content-Type: application/json" \
   -d '{"id": "session-123", "project": "my-app"}'
 ```
@@ -52,7 +54,7 @@ All responses are JSON. Successful responses return appropriate HTTP status code
 Check if the server is running:
 
 ```bash
-curl http://127.0.0.1:8675/health
+curl http://127.0.0.1:7437/health
 ```
 
 ### Response

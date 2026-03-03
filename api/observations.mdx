@@ -58,7 +58,7 @@ Create a new observation or update an existing one via deduplication.
 ### Example
 
 ```bash
-curl -X POST http://127.0.0.1:8675/observations \
+curl -X POST http://127.0.0.1:7437/observations \
   -H "Content-Type: application/json" \
   -d '{
     "session_id": "session-abc123",
@@ -118,7 +118,7 @@ Automatically extract and save learnings from structured text (e.g., session sum
 ### Example
 
 ```bash
-curl -X POST http://127.0.0.1:8675/observations/passive \
+curl -X POST http://127.0.0.1:7437/observations/passive \
   -H "Content-Type: application/json" \
   -d '{
     "session_id": "session-abc123",
@@ -162,7 +162,7 @@ Returns an array of observations (see schema below).
 ### Example
 
 ```bash
-curl "http://127.0.0.1:8675/observations/recent?project=engram&limit=5"
+curl "http://127.0.0.1:7437/observations/recent?project=engram&limit=5"
 ```
 
 ```json
@@ -206,7 +206,7 @@ Returns a single observation object (see schema below).
 ### Example
 
 ```bash
-curl http://127.0.0.1:8675/observations/42
+curl http://127.0.0.1:7437/observations/42
 ```
 
 ## Update Observation
@@ -254,7 +254,7 @@ Returns the updated observation object.
 ### Example
 
 ```bash
-curl -X PATCH http://127.0.0.1:8675/observations/42 \
+curl -X PATCH http://127.0.0.1:7437/observations/42 \
   -H "Content-Type: application/json" \
   -d '{
     "title": "Auth token expiration fix",
@@ -298,10 +298,10 @@ Soft-delete or permanently delete an observation.
 
 ```bash
 # Soft delete
-curl -X DELETE http://127.0.0.1:8675/observations/42
+curl -X DELETE http://127.0.0.1:7437/observations/42
 
 # Hard delete
-curl -X DELETE "http://127.0.0.1:8675/observations/42?hard=true"
+curl -X DELETE "http://127.0.0.1:7437/observations/42?hard=true"
 ```
 
 ```json
@@ -357,7 +357,7 @@ Get chronological context around a specific observation.
 ### Example
 
 ```bash
-curl "http://127.0.0.1:8675/timeline?observation_id=42&before=3&after=3"
+curl "http://127.0.0.1:7437/timeline?observation_id=42&before=3&after=3"
 ```
 
 ```json

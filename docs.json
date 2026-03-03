@@ -97,6 +97,7 @@
               "mcp/mem-get-observation",
               "mcp/mem-suggest-topic-key",
               "mcp/mem-save-prompt",
+              "mcp/mem-capture-passive",
               "mcp/mem-stats",
               "mcp/mem-session-start",
               "mcp/mem-session-end"

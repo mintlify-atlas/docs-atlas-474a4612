@@ -67,10 +67,10 @@ All other observation fields are included (see [Observations API](/api/observati
 
 ```bash
 # Basic search
-curl "http://127.0.0.1:8675/search?q=authentication"
+curl "http://127.0.0.1:7437/search?q=authentication"
 
 # Search with filters
-curl "http://127.0.0.1:8675/search?q=token%20refresh&type=bug&project=engram&limit=5"
+curl "http://127.0.0.1:7437/search?q=token%20refresh&type=bug&project=engram&limit=5"
 ```
 
 ```json
@@ -150,7 +150,7 @@ Search excludes observations with `deleted_at` set (soft-deleted). Hard-deleted 
 Multi-word queries match observations containing **all** terms (AND logic):
 
 ```bash
-curl "http://127.0.0.1:8675/search?q=token%20refresh%20flow"
+curl "http://127.0.0.1:7437/search?q=token%20refresh%20flow"
 # Matches: observations with "token" AND "refresh" AND "flow"
 ```
 
@@ -171,7 +171,7 @@ The maximum limit is capped at 20 results to ensure performance. Default is 10.
 ### Missing Query Parameter
 
 ```bash
-curl http://127.0.0.1:8675/search
+curl http://127.0.0.1:7437/search
 ```
 
 ```json

@@ -38,7 +38,7 @@ Store a user prompt.
 ### Example
 
 ```bash
-curl -X POST http://127.0.0.1:8675/prompts \
+curl -X POST http://127.0.0.1:7437/prompts \
   -H "Content-Type: application/json" \
   -d '{
     "session_id": "session-abc123",
@@ -97,7 +97,7 @@ Returns an array of prompts:
 ### Example
 
 ```bash
-curl "http://127.0.0.1:8675/prompts/recent?project=engram&limit=5"
+curl "http://127.0.0.1:7437/prompts/recent?project=engram&limit=5"
 ```
 
 ```json
@@ -146,7 +146,7 @@ Returns an array of matching prompts (same schema as Get Recent Prompts).
 ### Example
 
 ```bash
-curl "http://127.0.0.1:8675/prompts/search?q=authentication&project=engram"
+curl "http://127.0.0.1:7437/prompts/search?q=authentication&project=engram"
 ```
 
 ```json
@@ -189,7 +189,7 @@ FTS5:   "token" "refresh"
 Multi-word queries match prompts containing **all** terms (AND logic):
 
 ```bash
-curl "http://127.0.0.1:8675/prompts/search?q=token%20refresh%20flow"
+curl "http://127.0.0.1:7437/prompts/search?q=token%20refresh%20flow"
 # Matches: prompts with "token" AND "refresh" AND "flow"
 ```
 
@@ -216,7 +216,7 @@ Stored as:
 ### Missing Required Fields
 
 ```bash
-curl -X POST http://127.0.0.1:8675/prompts \
+curl -X POST http://127.0.0.1:7437/prompts \
   -H "Content-Type: application/json" \
   -d '{"session_id": "session-123"}'
 ```
@@ -230,7 +230,7 @@ curl -X POST http://127.0.0.1:8675/prompts \
 ### Missing Search Query
 
 ```bash
-curl "http://127.0.0.1:8675/prompts/search?project=engram"
+curl "http://127.0.0.1:7437/prompts/search?project=engram"
 ```
 
 ```json

@@ -38,7 +38,7 @@ Create a new session or update an existing one.
 ### Example
 
 ```bash
-curl -X POST http://127.0.0.1:8675/sessions \
+curl -X POST http://127.0.0.1:7437/sessions \
   -H "Content-Type: application/json" \
   -d '{
     "id": "session-abc123",
@@ -85,7 +85,7 @@ Mark a session as completed with an optional summary.
 ### Example
 
 ```bash
-curl -X POST http://127.0.0.1:8675/sessions/session-abc123/end \
+curl -X POST http://127.0.0.1:7437/sessions/session-abc123/end \
   -H "Content-Type: application/json" \
   -d '{
     "summary": "Implemented user authentication and fixed login bug"
@@ -146,7 +146,7 @@ Returns an array of session summaries:
 ### Example
 
 ```bash
-curl "http://127.0.0.1:8675/sessions/recent?project=engram&limit=3"
+curl "http://127.0.0.1:7437/sessions/recent?project=engram&limit=3"
 ```
 
 ```json
